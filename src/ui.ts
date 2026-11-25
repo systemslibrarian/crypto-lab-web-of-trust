@@ -325,7 +325,7 @@ function renderKeyringSection(state: AppState): HTMLElement {
 		const action = btn.dataset.action;
 		if (action === 'inspect') {
 			const idx = Number(btn.dataset.certIdx);
-			if (Number.isInteger(idx)) openInspectModal(state, idx);
+			if (Number.isInteger(idx)) void openInspectModal(state, idx);
 			return;
 		}
 		if (action === 'revoke-cert') {
@@ -439,7 +439,7 @@ function groupHex(hex: string, groupSize = 4, perLine = 8): string {
 	return lines.join('\n');
 }
 
-function openInspectModal(state: AppState, certIdx: number): void {
+async function openInspectModal(state: AppState, certIdx: number): Promise<void> {
 	const cert = state.ring.certs[certIdx];
 	if (!cert) return;
 	const signerIdent = state.ring.identity(cert.signerName);
@@ -452,13 +452,12 @@ function openInspectModal(state: AppState, certIdx: number): void {
 	const payloadText = new TextDecoder().decode(payload);
 	const sigBytes = base64ToBytes(cert.signatureB64);
 	const sigHex = bytesToHex(sigBytes);
-	const flagged = (cert as Certification & { _forged?: boolean })._forged === true;
 	body.innerHTML = `
 		<dl class="inspect-meta">
 			<dt>Signer</dt><dd>${signerIdent.name} <code>${shortFp(signerIdent.fingerprint)}</code></dd>
 			<dt>Subject</dt><dd>${subjectIdent.name} <code>${shortFp(subjectIdent.fingerprint)}</code></dd>
 			<dt>Algorithm</dt><dd>${signingAlgoName()}</dd>
-			<dt>Status</dt><dd>${flagged ? '<span class="scenario-status--invalid">forged — signature will NOT verify</span>' : '<span class="scenario-status--valid">real signature, verifies under signer\'s key</span>'}</dd>
+			<dt>Status</dt><dd><span data-inspect-verification role="status">Checking signature…</span></dd>
 		</dl>
 		<h4>Signed payload (${payload.length} bytes)</h4>
 		<p class="inspect-caption">UTF-8 text:</p>
@@ -471,7 +470,13 @@ function openInspectModal(state: AppState, certIdx: number): void {
 		<p class="inspect-caption">Hex:</p>
 		<pre class="inspect-block inspect-block--hex" tabindex="0" role="region" aria-label="Signature in hexadecimal">${groupHex(sigHex)}</pre>
 	`;
+	const status = body.querySelector<HTMLElement>('[data-inspect-verification]')!;
 	dlg.showModal();
+	const verified = await state.ring.verifyCert(cert);
+	status.className = verified ? 'scenario-status--valid' : 'scenario-status--invalid';
+	status.textContent = verified
+		? "Signature verified under the signer's key."
+		: "Signature did not verify under the signer's key.";
 }
 
 // ---------- 3. Trust settings ------------------------------------------------

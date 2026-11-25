@@ -412,7 +412,7 @@ test('a forged certification never validates its subject, whatever the trust set
   // The inspector must label the same certification as forged.
   const forgedIdx = (await snapshot(page)).certs.findIndex((c) => c.forged);
   await page.locator(`.cert-row[data-cert-idx="${forgedIdx}"] [data-action="inspect"]`).click();
-  await expect(page.locator('#inspect-body')).toContainText('forged — signature will NOT verify');
+  await expect(page.locator('#inspect-body')).toContainText('Signature did not verify');
   await page.locator('#inspect-modal .inspect-close').click();
 });
 
@@ -443,6 +443,7 @@ test('the inspector shows the exact bytes that were signed', async ({ page }) =>
 
   await page.locator('.cert-row[data-cert-idx="0"] [data-action="inspect"]').click();
   await expect(page.locator('#inspect-modal')).toBeVisible();
+  await expect(page.locator('[data-inspect-verification]')).toContainText('Signature verified');
   const body = ((await page.locator('#inspect-body').textContent()) ?? '').replace(/\s+/g, ' ');
 
   // The payload binds the subject to a full 32-byte SHA-256 JWK thumbprint.
@@ -484,6 +485,14 @@ test('the inspector shows the exact bytes that were signed', async ({ page }) =>
     .textContent())!.replace(/\s+/g, '');
   expect(sigHex.length).toBe(sigLen * 2);
   await page.locator('#inspect-modal .inspect-close').click();
+});
+
+test('the inspector reports the verifier response for an ordinary certification', async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(crypto.subtle, 'verify', { configurable: true, value: async () => false });
+  });
+  await page.locator('.cert-row[data-cert-idx="0"] [data-action="inspect"]').click();
+  await expect(page.locator('[data-inspect-verification]')).toContainText('Signature did not verify');
 });
 
 test('an older asynchronous computation cannot overwrite the latest policy', async ({ page }) => {

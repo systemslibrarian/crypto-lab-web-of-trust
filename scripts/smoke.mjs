@@ -4,7 +4,6 @@
 // which belongs to crypto-lab-sm2-forge.
 import { chromium, devices } from 'playwright';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,7 +35,13 @@ async function reachable(u) {
 }
 
 async function startOwnServer() {
-	if (!existsSync(join(REPO_ROOT, 'dist', 'index.html'))) {
+	// Build EVERY time, not only when dist/ is missing. The old condition let
+	// this harness smoke-test whatever bundle was already in dist/: a source
+	// change could be asserted against the previous build and report a pass it
+	// had not earned. CI never saw it because its build step runs first, so the
+	// stale-bundle pass only appeared locally -- which is exactly where a
+	// correction gets checked before it is pushed.
+	{
 		const built = spawnSync('npm', ['run', 'build'], { cwd: REPO_ROOT, encoding: 'utf8' });
 		if (built.status !== 0) {
 			console.error('FAIL: could not build before starting the preview server');

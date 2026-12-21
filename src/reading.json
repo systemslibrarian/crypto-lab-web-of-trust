@@ -1,0 +1,18 @@
+[
+  {
+    "citation": "P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024.",
+    "doi": "10.17487/RFC9580",
+    "catalogId": "CL18992",
+    "checkedUtc": "2026-12-21",
+    "label": "OpenPGP format reference",
+    "note": "The OpenPGP format specification for comparison with the lab’s abstract trust graph."
+  },
+  {
+    "label": "Ed25519 primitive",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "The signature-function reference for the model’s key certifications."
+  }
+]

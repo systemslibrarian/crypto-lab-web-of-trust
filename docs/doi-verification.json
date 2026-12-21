@@ -1,0 +1,44 @@
+{
+  "checkedUtc": "2026-12-21T12:54:48.793638+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9580",
+      "crossrefDoi": "10.17487/rfc9580",
+      "title": "OpenPGP",
+      "authors": [
+        "D. Huigens",
+        "J. Winter",
+        "Y. Niibe"
+      ],
+      "year": 2024,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9580",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9580",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9580.txt",
+      "catalogId": "CL18992",
+      "catalogRowAtCheck": 44025,
+      "editors": [
+        "P. Wouters"
+      ],
+      "bylineNote": "Official editor retained separately; Crossref author metadata omits this editor.",
+      "citation": "P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024."
+    },
+    {
+      "catalogId": "CL18623",
+      "catalogRowAtCheck": 43656,
+      "doi": "10.17487/RFC8032",
+      "crossrefDoi": "10.17487/rfc8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "S. Josefsson",
+        "I. Liusvaara"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8032",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    }
+  ]
+}

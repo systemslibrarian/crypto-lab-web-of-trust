@@ -61,3 +61,14 @@ npm run dev
 The “Same signatures. Different received records” section snapshots two public keyrings, issues a genuine signed revocation and delivers it separately. A corrupted signature is rejected before storage; key revocations must be self-signed in this model. Owner trust stays local. The experiment shows received records, last accepted event and computed reasons. It neither contacts a keyserver nor implements OpenPGP packets, reason codes or designated revokers. Revocation does not erase existing copies.
 
 Unit coverage checks delayed delivery, copy isolation, forged signatures, wrong-owner signatures and independent owner trust. The browser regression exercises the corresponding visible states. Sources are credited in the rendered section by title and printed page.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **OpenPGP format reference.** P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. [doi:10.17487/RFC9580](https://doi.org/10.17487/RFC9580). The OpenPGP format specification for comparison with the lab’s abstract trust graph.
+- **Ed25519 primitive.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference for the model’s key certifications.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

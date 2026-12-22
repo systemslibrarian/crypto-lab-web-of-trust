@@ -68,6 +68,9 @@ Unit coverage checks delayed delivery, copy isolation, forged signatures, wrong-
 
 - **OpenPGP format reference.** P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. [doi:10.17487/RFC9580](https://doi.org/10.17487/RFC9580). The OpenPGP format specification for comparison with the lab’s abstract trust graph.
 - **Ed25519 primitive.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference for the model’s key certifications.
+- **JWK thumbprints.** M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. [doi:10.17487/RFC7638](https://doi.org/10.17487/RFC7638). Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.
+- **Ed25519 JWK representation.** I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017. [doi:10.17487/RFC8037](https://doi.org/10.17487/RFC8037). Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints.
+- **ECDSA fallback signatures.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The ECDSA signature specification for the model’s P-256 fallback when Ed25519 is unavailable.
 
 <!-- END GENERATED FURTHER READING -->
 

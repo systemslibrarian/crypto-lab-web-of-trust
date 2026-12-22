@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:54:48.793638+00:00",
+  "checkedUtc": "2026-12-22T01:02:28.457782+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -39,6 +39,65 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc8032",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    },
+    {
+      "doi": "10.17487/RFC7638",
+      "crossrefDoi": "10.17487/rfc7638",
+      "title": "JSON Web Key (JWK) Thumbprint",
+      "authors": [
+        "M. Jones",
+        "N. Sakimura"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "RFC Editor",
+      "citation": "M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7638",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7638",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T01:02:28.455957+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc7638.html",
+      "editionNote": "September 2015 Standards Track RFC. Cited for the existing canonical public-key thumbprints bound into certification payloads.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.17487/RFC8037",
+      "crossrefDoi": "10.17487/rfc8037",
+      "title": "CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE)",
+      "authors": [
+        "I. Liusvaara"
+      ],
+      "editors": [],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "citation": "I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8037",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8037",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T01:02:28.457256+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8037.html",
+      "editionNote": "January 2017 Standards Track RFC. Section 2 and Appendix A.3 specify OKP members and their use in JWK thumbprints.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "catalogId": "CL11487",
+      "checkedUtc": "2026-12-22T01:02:28.457770+00:00",
+      "editionNote": "February 3, 2023 final edition. The NIST publication page lists potential updates dated December 18, 2026; this bibliography does not assert FIPS validation.",
+      "catalogRowAtCheck": 35053,
+      "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant key-serialization and signature implementation references to Web of Trust; preserve prior citations, application behavior and rollout acceptance states."
 }

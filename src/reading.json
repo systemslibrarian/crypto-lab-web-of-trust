@@ -14,5 +14,29 @@
     "catalogId": "CL18623",
     "checkedUtc": "2026-12-21",
     "note": "The signature-function reference for the model’s key certifications."
+  },
+  {
+    "label": "JWK thumbprints",
+    "citation": "M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015.",
+    "doi": "10.17487/RFC7638",
+    "catalogId": null,
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels."
+  },
+  {
+    "label": "Ed25519 JWK representation",
+    "citation": "I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8037",
+    "catalogId": null,
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints."
+  },
+  {
+    "label": "ECDSA fallback signatures",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-22",
+    "note": "The ECDSA signature specification for the model’s P-256 fallback when Ed25519 is unavailable."
   }
 ]

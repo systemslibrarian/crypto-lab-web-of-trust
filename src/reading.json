@@ -8,6 +8,30 @@
     "note": "The OpenPGP format specification for comparison with the lab’s abstract trust graph."
   },
   {
+    "label": "Study of the OpenPGP Web of Trust",
+    "citation": "A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011.",
+    "doi": "10.1007/978-3-642-23822-2_27",
+    "catalogId": "CL19352",
+    "checkedUtc": "2026-12-23",
+    "note": "Investigates the OpenPGP Web of Trust itself, the deployed network that this lab’s small keyring models."
+  },
+  {
+    "label": "Compromised keys in the Web of Trust",
+    "citation": "A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015.",
+    "doi": "10.1007/978-3-319-24174-6_22",
+    "catalogId": "CL19108",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses a threat model built on compromising OpenPGP keypairs and estimates that, although few weak keypairs turn up in the global key repository, about 70% of the Web-of-Trust strong set is potentially affected under its assumptions; the lab’s forged Alice → Stranger certification fails only because the forger lacks Alice’s private key."
+  },
+  {
+    "label": "Curated Web of Trust in Debian",
+    "citation": "G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018.",
+    "doi": "10.1186/s13174-018-0082-7",
+    "catalogId": "CM1070",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why the Debian project authenticates its participants with a curated Web of Trust, since centralized PKI did not fit its flat organization and the plain OpenPGP Web of Trust was insufficient by itself: a real-world answer to this lab’s Web of Trust versus PKI comparison."
+  },
+  {
     "label": "Ed25519 primitive",
     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
     "doi": "10.17487/RFC8032",

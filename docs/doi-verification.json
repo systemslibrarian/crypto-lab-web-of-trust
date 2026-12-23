@@ -97,6 +97,55 @@
       "editionNote": "February 3, 2023 final edition. The NIST publication page lists potential updates dated December 18, 2026; this bibliography does not assert FIPS validation.",
       "catalogRowAtCheck": 35053,
       "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
+    },
+    {
+      "doi": "10.1007/978-3-642-23822-2_27",
+      "title": "Investigating the OpenPGP Web of Trust",
+      "authors": [
+        "A. Ulrich",
+        "R. Holz",
+        "P. Hauck",
+        "G. Carle"
+      ],
+      "year": 2011,
+      "venue": "Computer Security – ESORICS 2011 (Lecture Notes in Computer Science), pp. 489–507",
+      "publisher": "Springer Science+Business Media",
+      "citation": "A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011.",
+      "catalogId": "CL19352",
+      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-23822-2_27"
+    },
+    {
+      "doi": "10.1007/978-3-319-24174-6_22",
+      "title": "Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof?",
+      "authors": [
+        "A. Barenghi",
+        "A. Di Federico",
+        "G. Pelosi",
+        "S. Sanfilippo"
+      ],
+      "year": 2015,
+      "venue": "Computer Security – ESORICS 2015 (Lecture Notes in Computer Science), pp. 429–446",
+      "publisher": "Springer Science+Business Media",
+      "citation": "A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015.",
+      "catalogId": "CL19108",
+      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-24174-6_22"
+    },
+    {
+      "doi": "10.1186/s13174-018-0082-7",
+      "title": "Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring",
+      "authors": [
+        "G. Wolf",
+        "V. González Quiroga"
+      ],
+      "year": 2018,
+      "venue": "Journal of Internet Services and Applications 9(1):11",
+      "publisher": "Springer Science+Business Media",
+      "citation": "G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018.",
+      "catalogId": "CM1070",
+      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1186/s13174-018-0082-7"
     }
   ],
   "enrichmentScope": "Add directly relevant key-serialization and signature implementation references to Web of Trust; preserve prior citations, application behavior and rollout acceptance states."

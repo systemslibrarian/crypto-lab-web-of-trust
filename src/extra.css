@@ -953,26 +953,19 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* Footer (matches sibling layout) */
-.footer-meta {
+/* Review date and status, at the end of the last exhibit */
+.review-meta {
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.footer-meta-item {
+.review-meta-item {
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--panel-strong);
-}
-
-.scripture {
-  margin: 18px 0 0;
-  color: var(--ink-soft);
-  font-style: italic;
-  line-height: 1.6;
-  text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -980,7 +973,7 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .footer-meta {
+  .review-meta {
     grid-template-columns: 1fr;
   }
 

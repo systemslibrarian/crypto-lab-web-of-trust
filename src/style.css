@@ -13,6 +13,9 @@
      controls' own fill. --line is left unchanged for decorative rules — card outlines,
      dividers, table rules. */
   --border-strong: #8a8a8b;
+  /* Cell lines of the exhibit strip: 3.3:1 or more on the page (its radial
+     washes included), on a strip cell and on a hovered cell. */
+  --control-border: #7c7b80;
   --panel: rgba(255, 252, 248, 0.84);
   --panel-strong: rgba(255, 255, 255, 0.92);
   --accent: #0b7fab;
@@ -65,6 +68,9 @@
      on .wot-policy / .lab-section (#1d1925), 3.86:1 on the controls' own fill, 4.02:1
      on the --surface-bg gradient. */
   --border-strong: #777183;
+  /* Exhibit strip lines: 4.2:1 or more on the page, 4.1:1 on a strip cell and
+     3.5:1 on a hovered cell, where --border-strong falls to 2.9:1. */
+  --control-border: #857f92;
   --panel: rgba(30, 26, 38, 0.88);
   --panel-strong: rgba(38, 33, 48, 0.94);
   --accent: #4dc3f7;
@@ -146,10 +152,13 @@ button {
   min-height: 100vh;
 }
 
+/* One content column (index.html) for the lab (#app, which holds <main>) and the
+   end of the page after it: Further reading, Related demos and the verse share
+   the exhibit cards' edges. */
 .page-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 28px 0 72px;
+  padding: 28px 0 0;
 }
 
 .hero-panel,
@@ -243,14 +252,14 @@ button {
   color: var(--metric-fg);
 }
 
-/* The FOOTER borrows this class but not its container.
+/* The REVIEW NOTES borrow this class but not its container.
    `.hero-metric-card` paints `--metric-bg`, a near-black gradient, which is why
-   `--metric-muted` is a near-white at 78%. `.footer-meta-item` has no such
-   background — it sits on the page — so the same class painted rgb(249,244,238)
+   `--metric-muted` is a near-white at 78%. `.review-meta-item` has no such
+   background — it sits on the section panel — so the same class painted rgb(249,244,238)
    on rgb(255,255,254): 1.09:1, text that is not there. A class lifted out of the
    card it was written for takes the card's ink with it and leaves the card's
    background behind. */
-.footer-meta-item .hero-metric-label {
+.review-meta-item .hero-metric-label {
   color: var(--ink-soft);
 }
 
@@ -293,6 +302,61 @@ button {
   background: var(--panel);
   box-shadow: var(--shadow);
 }
+
+/* ---- Exhibit strip: a numbered jump menu to every exhibit ---- */
+
+/* --strip-line is the cell boundary; each cell draws its own top and left line
+   and the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel-strong);
+  color: var(--ink-strong);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent-ink); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* A strip link lands its section just under the sticky top bar. */
+.lab-section[id] { scroll-margin-top: 5rem; }
 
 .section-heading-row,
 .panel-header {
@@ -552,7 +616,7 @@ button {
 @media (max-width: 720px) {
   .page-shell {
     width: min(1180px, calc(100% - 20px));
-    padding: 20px 0 48px;
+    padding: 20px 0 0;
   }
 
   .hero-panel,
@@ -588,19 +652,38 @@ button {
   }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---- The end of the page: Further reading, Related demos, the verse ---- */
+
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel-strong);
-  color: var(--ink-strong);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; color: var(--ink-strong); font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

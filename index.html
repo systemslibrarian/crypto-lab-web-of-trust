@@ -152,22 +152,41 @@
   })();
 </script>
     <a class="skip-link" href="#playground-heading">Skip to content</a>
+    <!-- One content column: the lab (<main>, drawn into #app), then Further reading, Related demos and the verse. -->
+    <div class="page-shell">
     <div id="app"></div>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>OpenPGP format reference.</strong> P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. <a href="https://doi.org/10.17487/RFC9580" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9580</a>. The OpenPGP format specification for comparison with the lab’s abstract trust graph.</li>
-      <li role="listitem"><strong>Ed25519 primitive.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature-function reference for the model’s key certifications.</li>
-      <li role="listitem"><strong>JWK thumbprints.</strong> M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7638" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7638</a>. Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.</li>
-      <li role="listitem"><strong>Ed25519 JWK representation.</strong> I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8037" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8037</a>. Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints.</li>
-      <li role="listitem"><strong>ECDSA fallback signatures.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. The ECDSA signature specification for the model’s P-256 fallback when Ed25519 is unavailable.</li>
+      <li><strong>OpenPGP format reference.</strong> P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. <a href="https://doi.org/10.17487/RFC9580" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9580</a>. The OpenPGP format specification for comparison with the lab’s abstract trust graph.</li>
+      <li><strong>Ed25519 primitive.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature-function reference for the model’s key certifications.</li>
+      <li><strong>JWK thumbprints.</strong> M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7638" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7638</a>. Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.</li>
+      <li><strong>Ed25519 JWK representation.</strong> I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8037" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8037</a>. Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints.</li>
+      <li><strong>ECDSA fallback signatures.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. The ECDSA signature specification for the model’s P-256 fallback when Ed25519 is unavailable.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">Ed25519 Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">SSH Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+    </div>
 
 <script type="module" src="/src/main.ts"></script>
   </body>

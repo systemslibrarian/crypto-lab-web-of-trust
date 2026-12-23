@@ -5,7 +5,8 @@ export function renderObservers(): HTMLElement {
     section.className = 'lab-section';
     section.id = 'independent-observers';
     section.setAttribute('aria-labelledby', 'observers-heading');
-    section.innerHTML = `<h2 id="observers-heading">Same signatures. Different received records.</h2>
+    section.innerHTML = `<p class="section-kicker">Section · 5</p>
+    <h2 id="observers-heading">Same signatures. Different received records.</h2>
     <p class="panel-copy">Two public keyring copies start with You → Archivist → Curator. Both observers trust Archivist as an introducer. Issue a signed key revocation, then deliver it separately. A signature proves authorship; it cannot deliver itself.</p>
     <div class="wot-scenario-buttons">
       <button class="tab-button" data-action="reset">Create / reset observer copies</button>

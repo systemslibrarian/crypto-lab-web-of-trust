@@ -16,7 +16,7 @@ An interactive model of the PGP/OpenPGP **Web of Trust** using real signatures v
 
 **[systemslibrarian.github.io/crypto-lab-web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/)**
 
-The page walks through six sections, and the sample network builds itself on page load. **The keyring** generates a small social graph of real keypairs in your browser (You, Alice, Bob, Carol, Dave, Eve, Frank, Heretic, Stranger) and the certifications between them; you can add your own certifications, inspect the exact signed bytes behind any of them, and revoke keys or individual certifications. **Your trust settings** let you assign owner-trust (full / marginal / none) to each non-you identity and adjust the policy — `marginalsNeeded` (default 3) and `maxDepth` (default 5) — matching GnuPG's defaults. **Compute web of trust** shows every key with a valid / invalid badge, the depth it was validated at, and the reason — and clicking any node in the trust graph (or any key name in the table) traces the exact chain of introducers behind that verdict, or names the rule that stopped each dead certification from counting. **Break trust** runs five scenarios with a guided tour: a forged certification (the bogus signature fails to verify and the target stays invalid — the crypto enforces this, not policy), an orphan key nobody trusted has signed, an over-trusted introducer that suddenly validates a downstream key, a depth cutoff that drops distant keys, and an SKS-style flood of 50 real-but-untrusted signatures that changes nothing cryptographically. The remaining sections compare Web of Trust to hierarchical PKI and explain where the model is actually deployed today (GnuPG, key-signing parties, Linux distribution signing, the SKS keyserver flooding incident, sigstore-style attestations).
+The page walks through seven sections, and the sample network builds itself on page load. **The keyring** generates a small social graph of real keypairs in your browser (You, Alice, Bob, Carol, Dave, Eve, Frank, Heretic, Stranger) and the certifications between them; you can add your own certifications, inspect the exact signed bytes behind any of them, and revoke keys or individual certifications. **Your trust settings** let you assign owner-trust (full / marginal / none) to each non-you identity and adjust the policy — `marginalsNeeded` (default 3) and `maxDepth` (default 5) — matching GnuPG's defaults. **Compute web of trust** shows every key with a valid / invalid badge, the depth it was validated at, and the reason — and clicking any node in the trust graph (or any key name in the table) traces the exact chain of introducers behind that verdict, or names the rule that stopped each dead certification from counting. **Break trust** runs five scenarios with a guided tour: a forged certification (the bogus signature fails to verify and the target stays invalid — the crypto enforces this, not policy), an orphan key nobody trusted has signed, an over-trusted introducer that suddenly validates a downstream key, a depth cutoff that drops distant keys, and an SKS-style flood of 50 real-but-untrusted signatures that changes nothing cryptographically. The remaining sections compare Web of Trust to hierarchical PKI and explain where the model is actually deployed today (GnuPG, key-signing parties, Linux distribution signing, the SKS keyserver flooding incident, sigstore-style attestations).
 
 ## What Can Go Wrong
 
@@ -44,18 +44,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — the hierarchical CA/PKI trust model, the direct contrast to Web of Trust.
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — the Ed25519 signatures that back each certification here.
-- [crypto-lab-ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) — trust-on-first-use, another decentralized key-trust model.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — Merkle inclusion proofs and Certificate Transparency, the auditability layer for PKI.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Independent public observers
 
 The “Same signatures. Different received records” section snapshots two public keyrings, issues a genuine signed revocation and delivers it separately. A corrupted signature is rejected before storage; key revocations must be self-signed in this model. Owner trust stays local. The experiment shows received records, last accepted event and computed reasons. It neither contacts a keyserver nor implements OpenPGP packets, reason codes or designated revokers. Revocation does not erase existing copies.
@@ -66,6 +54,8 @@ Unit coverage checks delayed delivery, copy isolation, forged signatures, wrong-
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **OpenPGP format reference.** P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. [doi:10.17487/RFC9580](https://doi.org/10.17487/RFC9580). The OpenPGP format specification for comparison with the lab’s abstract trust graph.
 - **Ed25519 primitive.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference for the model’s key certifications.
 - **JWK thumbprints.** M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. [doi:10.17487/RFC7638](https://doi.org/10.17487/RFC7638). Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.
@@ -75,3 +65,20 @@ Unit coverage checks delayed delivery, copy isolation, forged signatures, wrong-
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

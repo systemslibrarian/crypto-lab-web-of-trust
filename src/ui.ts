@@ -1,5 +1,6 @@
 import { renderObservers } from './observer-ui.ts';
 import { renderLogLines } from './log-lines.ts';
+import { renderExhibitStrip, trackExhibitStrip } from './strip.ts';
 // ui.ts — Web of Trust interactive UI.
 //
 // Mounts a single `mountApp(root)` that renders the whole demo. State (the
@@ -1401,7 +1402,7 @@ function renderConceptsSection(): HTMLElement {
 	section.innerHTML = `
 		<div class="section-heading-row">
 			<div>
-				<p class="section-kicker">Section · 5</p>
+				<p class="section-kicker">Section · 6</p>
 				<h2 id="concepts-heading">Web of Trust vs PKI</h2>
 				<p class="panel-copy">Two answers to the same question — "how do I decide which public keys are real?" — taken in opposite directions. The sibling <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">crypto-lab-pki-chain</a> demo walks the hierarchical side.</p>
 			</div>
@@ -1426,6 +1427,7 @@ function renderRealWorldSection(): HTMLElement {
 	const section = el('section', 'lab-section');
 	section.id = 'realworld';
 	section.setAttribute('aria-labelledby', 'realworld-heading');
+	const reviewed = '2026-10';
 
 	const real = REAL_WORLD.map(
 		(r) => `
@@ -1448,7 +1450,7 @@ function renderRealWorldSection(): HTMLElement {
 	section.innerHTML = `
 		<div class="section-heading-row">
 			<div>
-				<p class="section-kicker">Section · 6</p>
+				<p class="section-kicker">Section · 7</p>
 				<h2 id="realworld-heading">In the real world</h2>
 				<p class="panel-copy">Where the model is actually deployed today, and where it has cracked.</p>
 			</div>
@@ -1456,36 +1458,18 @@ function renderRealWorldSection(): HTMLElement {
 		<div class="reuse-grid">${real}</div>
 		<h3 class="wot-section-h">Pitfalls to keep in mind</h3>
 		<div class="reuse-grid">${lessons}</div>
-	`;
-	return section;
-}
-
-// ---------- 8. Footer (scripture) -------------------------------------------
-
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section');
-	const reviewed = '2026-10';
-	footer.innerHTML = `
-		<div class="footer-meta">
-			<div class="footer-meta-item">
+		<div class="review-meta">
+			<div class="review-meta-item">
 				<p class="hero-metric-label">Last reviewed</p>
 				<p class="mono-inline">${reviewed}</p>
 			</div>
-			<div class="footer-meta-item">
+			<div class="review-meta-item">
 				<p class="hero-metric-label">Status</p>
 				<p class="panel-copy">Educational model. The crypto (Ed25519 / ECDSA P-256 via Web Crypto) is real; the trust logic mirrors GnuPG's. The OpenPGP packet format is not modelled — use GnuPG, Sequoia-PGP, or a vetted library for production key management.</p>
 			</div>
 		</div>
-		<p class="footer-related">
-			Related demos:
-			<a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">crypto-lab-pki-chain</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">crypto-lab-ed25519-forge</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">crypto-lab-ssh-handshake</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">crypto-lab-merkle-vault</a>
-		</p>
-		<p class="scripture">"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</p>
 	`;
-	return footer;
+	return section;
 }
 
 // ---------- Inspect modal ----------------------------------------------------
@@ -1530,15 +1514,15 @@ export function mountApp(root: HTMLDivElement): void {
 		buildNow: async () => {},
 	};
 
-	const shell = el('div', 'page-shell');
-
-	// The sections live in a <main> landmark (the skip link target); the footer
-	// stays a sibling so it keeps its own contentinfo landmark.
+	// The hero, the exhibit strip and the sections live in a <main> landmark (the
+	// skip link target). Further reading, Related demos and the scripture footer
+	// follow it in index.html, in the same .page-shell column.
 	const mainEl = el('main');
 	mainEl.id = 'playground-heading';
 	mainEl.tabIndex = -1;
 
 	mainEl.appendChild(renderHero());
+	mainEl.appendChild(renderExhibitStrip());
 	mainEl.appendChild(renderKeyringSection(state));
 	mainEl.appendChild(renderTrustSection(state));
 	mainEl.appendChild(renderValiditySection(state));
@@ -1547,11 +1531,8 @@ export function mountApp(root: HTMLDivElement): void {
 	mainEl.appendChild(renderConceptsSection());
 	mainEl.appendChild(renderRealWorldSection());
 
-	shell.appendChild(mainEl);
-	shell.appendChild(renderFooter());
-	shell.appendChild(renderInspectModal());
-
-	root.replaceChildren(shell);
+	root.replaceChildren(mainEl, renderInspectModal());
+	trackExhibitStrip();
 
 	// The demo should be alive on arrival — generate the sample network
 	// immediately instead of waiting for a click.

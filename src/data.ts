@@ -122,7 +122,7 @@ export interface RealWorldNote {
 export const REAL_WORLD: RealWorldNote[] = [
 	{
 		title: 'GnuPG / OpenPGP',
-		body: 'GnuPG (GPG) is a widely used implementation of OpenPGP as RFC 4880 defines it. It does not support the newer RFC 9580. Its trust database stores exactly the things modelled here: a keyring of public keys with certifications between them, plus your private owner-trust assignments. `gpg --check-trustdb` runs the validity computation; `gpg --edit-key … trust` is where you set full / marginal / none.',
+		body: 'GnuPG (GPG) is a widely used implementation of OpenPGP as RFC 4880 defines it. It does not support the newer RFC 9580. It keeps the things modelled here in two places: the public keyring holds the keys with the certifications between them, and the trust database holds your private owner-trust assignments. `gpg --check-trustdb` runs the validity computation; `gpg --edit-key … trust` is where you set full / marginal / none.',
 	},
 	{
 		title: 'Key-signing parties',

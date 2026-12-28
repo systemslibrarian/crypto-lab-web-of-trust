@@ -16,7 +16,30 @@ An interactive model of the PGP/OpenPGP **Web of Trust** using real signatures v
 
 **[systemslibrarian.github.io/crypto-lab-web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/)**
 
-The page walks through seven sections, and the sample network builds itself on page load. **The keyring** generates a small social graph of real keypairs in your browser (You, Alice, Bob, Carol, Dave, Eve, Frank, Heretic, Stranger) and the certifications between them; you can add your own certifications, inspect the exact signed bytes behind any of them, and revoke keys or individual certifications. **Your trust settings** let you assign owner-trust (full / marginal / none) to each non-you identity and adjust the policy — `marginalsNeeded` (default 3) and `maxDepth` (default 5) — matching GnuPG's defaults. **Compute web of trust** shows every key with a valid / invalid badge, the depth it was validated at, and the reason — and clicking any node in the trust graph (or any key name in the table) traces the exact chain of introducers behind that verdict, or names the rule that stopped each dead certification from counting. **Break trust** runs five scenarios with a guided tour: a forged certification (the bogus signature fails to verify and the target stays invalid — the crypto enforces this, not policy), an orphan key nobody trusted has signed, an over-trusted introducer that suddenly validates a downstream key, a depth cutoff that drops distant keys, and an SKS-style flood of 50 real-but-untrusted signatures that changes nothing cryptographically. The remaining sections compare Web of Trust to hierarchical PKI and explain where the model is actually deployed today (GnuPG, key-signing parties, Linux distribution signing, the SKS keyserver flooding incident, sigstore-style attestations).
+The page walks through seven sections and a Python Challenge, and the sample network builds itself on page load. **The keyring** generates a small social graph of real keypairs in your browser (You, Alice, Bob, Carol, Dave, Eve, Frank, Heretic, Stranger) and the certifications between them; you can add your own certifications, inspect the exact signed bytes behind any of them, and revoke keys or individual certifications. **Your trust settings** let you assign owner-trust (full / marginal / none) to each non-you identity and adjust the policy — `marginalsNeeded` (default 3) and `maxDepth` (default 5) — matching GnuPG's defaults. **Compute web of trust** shows every key with a valid / invalid badge, the depth it was validated at, and the reason — and clicking any node in the trust graph (or any key name in the table) traces the exact chain of introducers behind that verdict, or names the rule that stopped each dead certification from counting. **Break trust** runs five scenarios with a guided tour: a forged certification (the bogus signature fails to verify and the target stays invalid — the crypto enforces this, not policy), an orphan key nobody trusted has signed, an over-trusted introducer that suddenly validates a downstream key, a depth cutoff that drops distant keys, and an SKS-style flood of 50 real-but-untrusted signatures that changes nothing cryptographically. The remaining sections compare Web of Trust to hierarchical PKI and explain where the model is actually deployed today (GnuPG, key-signing parties, Linux distribution signing, the SKS keyserver flooding incident, sigstore-style attestations).
+
+## Challenge: Which Keys Are Valid?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-web-of-trust/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| your owner trust in eight people, the number of marginal signatures that a key needs, the depth limit, and about 20 signatures with the name that each one claims and the key that really made it | a list of eight answers: `True` if the key of that person is valid for you, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes nine real key pairs and real signatures in a separate keyring, and asks `computeValidity`, the same trust engine that fills the table in **Compute web of trust**.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It leaves out the forged signatures and goes outward from your own key, one depth at a time. |
+| The starter, which answers `False` for everything | none | In every game at least three keys are valid. |
+| A program that does not ask whether the signer's own key is valid | none | In every game it accepts a key that only unknown or invalid keys support. |
+| The best guess without the facts | 1 in 182 | The answers are drawn first, and the 182 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about the trust rule of this lab. It does not show that a valid key belongs to an honest person.
+
+The rules of the game are in `src/challenge/which-keys-are-valid.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `web-of-trust-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has no signatures, so the kit has a small Schnorr signature of its own. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -42,7 +65,15 @@ git clone https://github.com/systemslibrarian/crypto-lab-web-of-trust
 cd crypto-lab-web-of-trust
 npm install
 npm run dev
+npm test             # the Python kit's tests, then the unit tests
 ```
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Independent public observers
 

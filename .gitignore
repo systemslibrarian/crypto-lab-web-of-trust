@@ -6,3 +6,4 @@ chat.md
 /test-results/
 /playwright-report/
 /.pw-browsers/
+__pycache__/

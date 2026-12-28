@@ -1,0 +1,485 @@
+{
+ "about": "Scenarios with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "cases": [
+  {
+   "why": "Trust Alice fully and sign that key: everyone whom Alice signs becomes valid at depth 2. Nobody trusted signed Heidi, an orphan key.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "full",
+     "Bob": "none",
+     "Carol": "none",
+     "Dave": "none",
+     "Eve": "none",
+     "Frank": "none",
+     "Grace": "none",
+     "Heidi": "none"
+    },
+    "marginals_needed": 3,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Bob",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Carol",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Dave",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Heidi",
+      "signed_with_key_of": "Bob"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "The quorum, with three marginal signatures needed. Eve has three valid marginal signers. Frank has only two.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "marginal",
+     "Bob": "marginal",
+     "Carol": "marginal",
+     "Dave": "none",
+     "Eve": "none",
+     "Frank": "none",
+     "Grace": "none",
+     "Heidi": "none"
+    },
+    "marginals_needed": 3,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "You",
+      "subject": "Bob",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "You",
+      "subject": "Carol",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Eve",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Eve",
+      "signed_with_key_of": "Bob"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Eve",
+      "signed_with_key_of": "Carol"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Frank",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Frank",
+      "signed_with_key_of": "Bob"
+     },
+     {
+      "signer": "Dave",
+      "subject": "Frank",
+      "signed_with_key_of": "Dave"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Forged: the signature on Heidi claims to be from Alice, but it was made with the key of Eve. Bob has a genuine one.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "full",
+     "Bob": "none",
+     "Carol": "none",
+     "Dave": "none",
+     "Eve": "none",
+     "Frank": "none",
+     "Grace": "none",
+     "Heidi": "none"
+    },
+    "marginals_needed": 3,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Bob",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Heidi",
+      "signed_with_key_of": "Eve"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Full trust in an owner is not enough. The key of Carol is not valid, so Carol's signatures on Dave and Eve do not count.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "none",
+     "Bob": "none",
+     "Carol": "full",
+     "Dave": "none",
+     "Eve": "none",
+     "Frank": "none",
+     "Grace": "none",
+     "Heidi": "none"
+    },
+    "marginals_needed": 3,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "You",
+      "subject": "Bob",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Carol",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Dave",
+      "signed_with_key_of": "Carol"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Eve",
+      "signed_with_key_of": "Carol"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "The depth limit is 2. The chain You, Alice, Bob, Carol, Dave stops after Bob, though every link is trusted.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "full",
+     "Bob": "full",
+     "Carol": "full",
+     "Dave": "full",
+     "Eve": "full",
+     "Frank": "full",
+     "Grace": "full",
+     "Heidi": "full"
+    },
+    "marginals_needed": 3,
+    "max_depth": 2,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Bob",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Carol",
+      "signed_with_key_of": "Bob"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Dave",
+      "signed_with_key_of": "Carol"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "The same chain with a limit of 3 also reaches Carol.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "full",
+     "Bob": "full",
+     "Carol": "full",
+     "Dave": "full",
+     "Eve": "full",
+     "Frank": "full",
+     "Grace": "full",
+     "Heidi": "full"
+    },
+    "marginals_needed": 3,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Bob",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Carol",
+      "signed_with_key_of": "Bob"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Dave",
+      "signed_with_key_of": "Carol"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "Everything at once, two marginal signatures needed, limit 3. Alice and Bob make Carol valid at depth 2. Carol has full trust and makes Dave valid at depth 3. Dave makes Eve valid only at depth 4. Frank has one genuine and one forged marginal signature. Grace was signed only by Heidi, whose own key is not valid. Heidi has only a signature by Eve.",
+   "info": {
+    "me": "You",
+    "people": [
+     "Alice",
+     "Bob",
+     "Carol",
+     "Dave",
+     "Eve",
+     "Frank",
+     "Grace",
+     "Heidi"
+    ],
+    "owner_trust": {
+     "Alice": "marginal",
+     "Bob": "marginal",
+     "Carol": "full",
+     "Dave": "full",
+     "Eve": "none",
+     "Frank": "none",
+     "Grace": "none",
+     "Heidi": "full"
+    },
+    "marginals_needed": 2,
+    "max_depth": 3,
+    "certifications": [
+     {
+      "signer": "You",
+      "subject": "Alice",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "You",
+      "subject": "Bob",
+      "signed_with_key_of": "You"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Carol",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Carol",
+      "signed_with_key_of": "Bob"
+     },
+     {
+      "signer": "Carol",
+      "subject": "Dave",
+      "signed_with_key_of": "Carol"
+     },
+     {
+      "signer": "Dave",
+      "subject": "Eve",
+      "signed_with_key_of": "Dave"
+     },
+     {
+      "signer": "Alice",
+      "subject": "Frank",
+      "signed_with_key_of": "Alice"
+     },
+     {
+      "signer": "Bob",
+      "subject": "Frank",
+      "signed_with_key_of": "Grace"
+     },
+     {
+      "signer": "Heidi",
+      "subject": "Grace",
+      "signed_with_key_of": "Heidi"
+     },
+     {
+      "signer": "Eve",
+      "subject": "Heidi",
+      "signed_with_key_of": "Eve"
+     }
+    ]
+   },
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

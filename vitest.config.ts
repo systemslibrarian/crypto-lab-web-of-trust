@@ -9,7 +9,7 @@ import { defineConfig } from 'vitest/config';
 // `npm run test:a11y`; it must NOT be collected by vitest.
 export default defineConfig({
   test: {
-    include: ['test/**/*.test.ts'],
+    include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     environment: 'node',
   },

@@ -9,6 +9,7 @@ const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
 	{ id: 'independent-observers', title: 'Same signatures. Different received records' },
 	{ id: 'concepts', title: 'Web of Trust vs PKI' },
 	{ id: 'realworld', title: 'In the real world' },
+	{ id: 'challenge', title: 'Challenge' },
 ];
 
 export function renderExhibitStrip(): HTMLElement {

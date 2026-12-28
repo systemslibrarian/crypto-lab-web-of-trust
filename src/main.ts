@@ -2,6 +2,7 @@ import './style.css';
 import './extra.css';
 import { Keyring, computeValidity, type Certification } from './engine.ts';
 import { mountApp } from './ui.ts';
+import { mountWebOfTrustChallenge } from './student-challenge.ts';
 
 // Dev-only self-test. Builds a tiny keyring, certifies You -> Alice, asserts
 // Alice is valid, then pushes a forged certification claiming Alice signed a
@@ -96,6 +97,7 @@ if (import.meta.env.DEV) {
 }
 
 mountApp(document.querySelector<HTMLDivElement>('#app')!);
+mountWebOfTrustChallenge(document.querySelector<HTMLElement>('#challenge')!);
 
 (function initThemeToggle() {
 	const button = document.getElementById('theme-toggle') as HTMLButtonElement | null;

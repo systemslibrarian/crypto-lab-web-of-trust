@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T00:36:10.668Z",
+  "recordedAt": "2026-12-28T17:07:33.086Z",
   "testFile": "src/challenge",
   "sourceSha256": "a5681e69dbf4850065012c159f6d743eb8148175f713bb98460e094b535f3de5",
-  "baselineArtifactSha256": "77c7bf63e0c7a85750d2615e1f7ad5e2f8fcfbbf85c0fde8c3451a4f6f2760e1",
-  "restoredArtifactSha256": "77c7bf63e0c7a85750d2615e1f7ad5e2f8fcfbbf85c0fde8c3451a4f6f2760e1",
+  "baselineArtifactSha256": "cf453c86bc449273c50ee653a11a829409faf64b84c21a02bd9f74b402e65abb",
+  "restoredArtifactSha256": "cf453c86bc449273c50ee653a11a829409faf64b84c21a02bd9f74b402e65abb",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "cb1bc00987f5a285dfa46f9f1d9b3801ed63d4a007fec0430b29a9e0d6e5f6b4",
+      "artifactSha256": "b56ccccb34b7ce811bbd91094b06c40418470129fb623da921d78ae57a52c27b",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "bf84400ef855bea6390093579737569c682ecdac44df5560aafad15e4baa1ff2",
+      "artifactSha256": "12ea48cbf3dee27ea050c0b4885e37e34fa53dd6f04a4c5d6a66e68681622244",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "every signature is really made by the person it names",
       "file": "src/challenge/which-keys-are-valid.ts",
-      "artifactSha256": "83b8cd143a3827d126a6bd8338129734a9d75b74a53c658c62d9a3b82216a8d2",
+      "artifactSha256": "dee323cbdf369b4b7c5ad7863cfb71bdc524813ad6ce3af3bd93a1fe63bf8351",
       "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
     },
     {
       "name": "one marginal signature too few is enough",
       "file": "src/challenge/which-keys-are-valid.ts",
-      "artifactSha256": "977f122e33cdb46a8bec6c1441ceb1fb1e4e28e2e473f081bdaf1b737c7911bd",
+      "artifactSha256": "243bba51dde723719d670ae4a51a911c710f4cca3a6b5ab0ab1a451df23b1fa6",
       "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
     },
     {
       "name": "the depth limit is one too large",
       "file": "src/challenge/which-keys-are-valid.ts",
-      "artifactSha256": "722b2427dc804a9681f7af085d5f713a248a82321be6823bccad3956ab82ac74",
+      "artifactSha256": "7751508bbe8021f76f58213a641cc66772f5409e6a1fa8cc173e2a84bdd8da5c",
       "failedTest": "reproduces every scenario that was worked out by hand, with real signatures"
     }
   ],

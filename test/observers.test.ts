@@ -39,6 +39,14 @@ it('rejects forged records without changing stored records or verdicts', async (
     expect(b.revocations).toHaveLength(0); expect(await valid(b, qb)).toBe(true);
 });
 
+it('says in a received copy why the key is not valid', async () => {
+    const { issuer, a, qa, b, qb } = await fixture();
+    qb.ownerTrust.set('Archivist', 'none');
+    expect((await computeValidity(b, qb)).get('Curator')!.reason).toBe('Signed by Archivist, but no signer has both a valid key and your owner-trust.');
+    await a.receive(await issuer.revokeKey('Archivist') as Revocation);
+    expect((await computeValidity(a, qa)).get('Curator')!.reason).toBe('No certification counts. The key of Archivist is revoked, so its certification does not count.');
+});
+
 it('keeps owner trust independent of signed records', async () => {
     const { a, b, qa, qb } = await fixture();
     qb.ownerTrust.set('Archivist', 'none');

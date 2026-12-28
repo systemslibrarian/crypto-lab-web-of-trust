@@ -117,8 +117,8 @@ export async function jwkThumbprintDigest(jwk: JsonWebKey): Promise<string> {
  *
  * The truncation is kept for display, and labelled in the UI, because short identifiers
  * colliding is itself part of the Web of Trust story: the Evil 32 project found
- * a colliding 32-bit key ID for every key in the WoT strong set and published
- * them to the keyservers. Showing a short ID beside a note on why short IDs are
+ * a colliding 32-bit key ID for every key in the WoT strong set, and somebody
+ * later uploaded all of them to the keyservers. Showing a short ID beside a note on why short IDs are
  * not identities teaches more than silently printing 20 bytes nobody reads.
  */
 // the bytes a certification signs: subject name + subject public key
@@ -370,8 +370,9 @@ export async function computeValidity(
     query: TrustQuery,
 ): Promise<Map<string, KeyValidity>> {
     // keep only real, verifying certifications
+    const certs = ring.certs;
     const goodCerts: Certification[] = [];
-    for (const c of ring.certs) {
+    for (const c of certs) {
         if (await ring.verifyCert(c)) goodCerts.push(c);
     }
 
@@ -466,14 +467,43 @@ export async function computeValidity(
         if (!changed) break;
     }
 
+    // Say why a key is not valid. A signature that did not verify or that was
+    // revoked is named as such, and is never counted as one of the signers.
+    const whyNotValid = (name: string): string => {
+        const signersIn = (list: readonly Certification[]) => [
+            ...new Set(list.filter((c) => c.subjectName === name).map((c) => c.signerName)),
+        ];
+        if (signersIn(certs).length === 0) return 'No certifications — unknown key.';
+        const notes = [
+            ...signersIn(certs.filter((c) => !goodCerts.includes(c))).map(
+                (signer) => ` The signature in the name of ${signer} did not verify.`,
+            ),
+            ...signersIn(goodCerts.filter((c) => !usableCerts.includes(c))).map((signer) =>
+                revokedKeys.has(signer)
+                    ? ` The key of ${signer} is revoked, so its certification does not count.`
+                    : ` The certification by ${signer} was revoked.`,
+            ),
+        ].join('');
+        const signers = signersIn(usableCerts);
+        if (signers.length === 0) return `No certification counts.${notes}`;
+        const withValidKey = signers.filter((signer) => result.get(signer)?.valid);
+        const trustIn = (signer: string) => (signer === query.me ? 'full' : query.ownerTrust.get(signer) ?? 'none');
+        const marginals = withValidKey.filter((signer) => trustIn(signer) === 'marginal').length;
+        const { marginalsNeeded, maxDepth } = query.policy;
+        if (marginals >= marginalsNeeded || withValidKey.some((signer) => trustIn(signer) === 'full')) {
+            return `The signatures are enough, but the key would be valid only at depth ${maxDepth + 1}, and maxDepth is ${maxDepth}.${notes}`;
+        }
+        if (marginals > 0) return `Only ${marginals} of the ${marginalsNeeded} marginal signatures needed.${notes}`;
+        const because = withValidKey.length
+            ? 'no signer has both a valid key and your owner-trust'
+            : 'no trusted path reaches them';
+        return `Signed by ${signers.join(', ')}, but ${because}.${notes}`;
+    };
+
     // anything still unset is not valid
     for (const name of ring.allNames()) {
         if (!result.has(name)) {
-            // report why: collect any signers but note insufficient trust/path
-            const signers = ring.certs.filter((c) => c.subjectName === name).map((c) => c.signerName);
-            const reason = signers.length
-                ? `Signed by ${signers.join(', ')}, but no trusted path reaches them.`
-                : 'No certifications — unknown key.';
+            const reason = whyNotValid(name);
             result.set(name, { name, valid: false, reason, depth: -1, viaFull: [], viaMarginal: [], revoked: false });
         }
     }

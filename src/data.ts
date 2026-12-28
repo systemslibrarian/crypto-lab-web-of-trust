@@ -109,7 +109,7 @@ export const FAILURE_LESSONS: LessonCard[] = [
 	},
 	{
 		title: 'Comparing a truncated fingerprint is not comparing a key',
-		body: 'RFC 4880 makes a V4 fingerprint the full 160-bit SHA-1 of the public-key packet; the Key ID is merely its low-order 64 bits, and GnuPG long displayed an even shorter 32-bit form. The RFC itself warns that Key IDs can collide. In 2014 the Evil 32 project made that concrete — using GPUs it found a colliding 32-bit key ID for every key in the Web of Trust\'s strong set, roughly four seconds of work each, and published them to the keyservers. Nothing was broken cryptographically; the short identifier simply never carried enough bits to identify anything. Compare full fingerprints. The identifiers on the keyring above are deliberately truncated to 8 bytes so you can see the shape of that mistake, but signatures bind the full 32-byte JWK thumbprint instead.',
+		body: 'RFC 4880 makes a V4 fingerprint the full 160-bit SHA-1 of the public-key packet; the Key ID is merely its low-order 64 bits, and GnuPG long displayed an even shorter 32-bit form. The RFC itself warns that Key IDs can collide. In 2014 the Evil 32 project made that concrete — using GPUs it found a colliding 32-bit key ID for every key in the Web of Trust\'s strong set, roughly four seconds of work each, and published the keys. Somebody else later uploaded all of them to the keyservers. Nothing was broken cryptographically; the short identifier simply never carried enough bits to identify anything. Compare full fingerprints. The identifiers on the keyring above are deliberately truncated to 8 bytes so you can see the shape of that mistake, but signatures bind the full 32-byte JWK thumbprint instead.',
 	},
 ];
 
@@ -122,7 +122,7 @@ export interface RealWorldNote {
 export const REAL_WORLD: RealWorldNote[] = [
 	{
 		title: 'GnuPG / OpenPGP',
-		body: 'GnuPG (GPG) is the reference implementation of OpenPGP (RFC 4880 / RFC 9580). Its trust database stores exactly the things modelled here: a keyring of public keys with certifications between them, plus your private owner-trust assignments. `gpg --check-trustdb` runs the validity computation; `gpg --edit-key … trust` is where you set full / marginal / none.',
+		body: 'GnuPG (GPG) is a widely used implementation of OpenPGP as RFC 4880 defines it. It does not support the newer RFC 9580. Its trust database stores exactly the things modelled here: a keyring of public keys with certifications between them, plus your private owner-trust assignments. `gpg --check-trustdb` runs the validity computation; `gpg --edit-key … trust` is where you set full / marginal / none.',
 	},
 	{
 		title: 'Key-signing parties',
@@ -130,7 +130,7 @@ export const REAL_WORLD: RealWorldNote[] = [
 	},
 	{
 		title: 'The SKS keyserver problem',
-		body: 'The SKS keyserver network was append-only and accepted any signature from anyone. Attackers exploited this in 2019 to flood high-profile keys (Robert J. Hansen, Daniel Kahn Gillmor) with hundreds of thousands of bogus certifications, making the keys unusable in GnuPG. SKS was effectively retired; keys.openpgp.org now requires email-confirmed uploads and strips third-party signatures by default.',
+		body: 'The SKS keyserver network was append-only and accepted any signature from anyone. Attackers exploited this in 2019 to flood high-profile keys (Robert J. Hansen, Daniel Kahn Gillmor) with hundreds of thousands of bogus certifications, making the keys unusable in GnuPG. SKS was effectively retired; keys.openpgp.org publishes a name and an email address only after the owner has confirmed the address, and it leaves out third-party signatures by default.',
 	},
 	{
 		title: 'Why TLS chose hierarchical PKI instead',

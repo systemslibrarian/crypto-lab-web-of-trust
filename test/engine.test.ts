@@ -417,7 +417,8 @@ describe('computeValidity — forged certifications never confer validity', () =
     good.signatureB64 = (good.signatureB64[0] === 'A' ? 'B' : 'A') + good.signatureB64.slice(1);
     const map = await computeValidity(ring, q);
     expect(v(map, 'Stranger').valid).toBe(false);
-    expect(v(map, 'Stranger').reason).toMatch(/no trusted path|unknown/i);
+    // The name on a signature that fails is not a signer, and the reason must not say so.
+    expect(v(map, 'Stranger').reason).toBe('No certification counts. The signature in the name of Alice did not verify.');
   });
 
   it('an entirely unsigned (fabricated) certification is rejected', async () => {
@@ -450,5 +451,35 @@ describe('computeValidity — unreachable keys and reason strings', () => {
     const t = v(map, 'Target');
     expect(t.valid).toBe(false);
     expect(t.reason).toMatch(/no trusted path/i);
+  });
+
+  it('names the depth limit when only the limit stops the key', async () => {
+    const ring = await ringOf(['You', 'Alice', 'Eve']);
+    await ring.certify('You', 'Alice');
+    await ring.certify('Alice', 'Eve');
+    const map = await computeValidity(ring, query('You', { Alice: 'full' }, { marginalsNeeded: 3, maxDepth: 1 }));
+    expect(v(map, 'Eve').reason).toBe('The signatures are enough, but the key would be valid only at depth 2, and maxDepth is 1.');
+  });
+
+  it('counts the marginal signatures when the quorum is not met', async () => {
+    const ring = await ringOf(['You', 'Bob', 'Carol', 'Frank']);
+    for (const name of ['Bob', 'Carol']) {
+      await ring.certify('You', name);
+      await ring.certify(name, 'Frank');
+    }
+    const map = await computeValidity(ring, query('You', { Bob: 'marginal', Carol: 'marginal' }, { marginalsNeeded: 3, maxDepth: 5 }));
+    expect(v(map, 'Frank').reason).toBe('Only 2 of the 3 marginal signatures needed.');
+  });
+
+  it('says when a valid signer has no owner-trust, and when a certification or its signer was revoked', async () => {
+    const ring = await ringOf(['You', 'Eve', 'Heretic']);
+    await ring.certify('You', 'Eve');
+    await ring.certify('Eve', 'Heretic');
+    const q = query('You', { Eve: 'none' }, { marginalsNeeded: 3, maxDepth: 5 });
+    expect(v(await computeValidity(ring, q), 'Heretic').reason).toBe('Signed by Eve, but no signer has both a valid key and your owner-trust.');
+    await ring.revokeCert('Eve', 'Heretic');
+    expect(v(await computeValidity(ring, q), 'Heretic').reason).toBe('No certification counts. The certification by Eve was revoked.');
+    await ring.revokeKey('Eve');
+    expect(v(await computeValidity(ring, q), 'Heretic').reason).toBe('No certification counts. The key of Eve is revoked, so its certification does not count.');
   });
 });

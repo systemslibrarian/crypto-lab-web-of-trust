@@ -900,7 +900,7 @@ function explainDeadEdge(state: AppState, c: Certification): string {
 	// wrong with the edge itself — and printed the "the trace and the engine
 	// disagree (bug)" line at the bottom of this function.
 	if (isKeyRevoked(state, c.subjectName)) {
-		return `${edge}: the signature is real and ${c.signerName} is a trusted introducer, but ${c.subjectName} self-revoked this key — RFC 4880 §5.2.1, a revoked key is not to be used, so no certification can bring it back.`;
+		return `${edge}: the signature is real, but ${c.subjectName} self-revoked this key — RFC 4880 §5.2.1, a revoked key is not to be used, so no certification can bring it back.`;
 	}
 	if (isCertRevoked(state, c)) {
 		return `${edge}: ${c.signerName} revoked this certification, so the edge is dropped from the walk.`;
@@ -1292,15 +1292,11 @@ async function scenarioOvertrust(state: AppState): Promise<void> {
 }
 
 async function scenarioDepth(state: AppState): Promise<void> {
+	const validBefore = state.ring.allNames().filter((n) => state.validity?.get(n)?.valid);
 	state.policy = { ...state.policy, maxDepth: 1 };
 	state.rerenderTrust();
 	await recompute(state);
-	const dropped = state.ring
-		.allNames()
-		.filter((n) => {
-			const kv = state.validity!.get(n);
-			return kv && !kv.valid && n !== 'Stranger' && n !== 'Heretic';
-		});
+	const dropped = validBefore.filter((n) => !state.validity!.get(n)?.valid);
 	state.logScenario(
 		`maxDepth = 1. Only keys you personally signed remain valid. Dropped from the trusted set: ${dropped.length ? dropped.join(', ') : '(none additional)'}.`,
 	);
